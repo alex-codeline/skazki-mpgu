@@ -1324,6 +1324,22 @@
     }
   </style>
 
+<style id="modern-refresh">
+:root { --color-teal: #167c72; --color-teal-dark: #105e57; --color-teal-light: #e4f4ef; --color-paper: #f7f8f4; --color-surface: #ffffff; --color-line: #dce5df; --color-ink: #20332f; --color-muted: #63736e; }
+html { scroll-behavior: smooth; }
+body { background: radial-gradient(ellipse at 12% 0%, #e8f4ee 0, transparent 38rem), #f7f8f4; color: #20332f; }
+header.sticky { height: auto; min-height: 3.75rem; background: rgba(255,255,255,.88); border-color: rgba(210,224,216,.85); box-shadow: 0 4px 24px rgba(31,60,48,.045); }
+#app-root { padding-top: clamp(1.5rem,4vw,3rem); }
+#app-root article, #app-root section.bg-surface, #app-root .bg-surface.border { border-radius: 1.15rem; box-shadow: 0 8px 26px rgba(31,60,48,.055); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+#app-root article[onclick]:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(31,60,48,.11); }
+#app-root button { border-radius: .75rem; }
+#app-root input, #app-root select, #app-root textarea { border-radius: .75rem; }
+#app-root h1, #app-root h2, #app-root h3 { letter-spacing: -.025em; }
+#app-root h1 { line-height: 1.12; }
+.story-prose { line-height: 1.9; border-radius: 1rem; }
+footer { background: rgba(255,255,255,.78); border-color: #dce5df; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+</style>
 </head>
 <body class="text-scale-0 min-h-screen flex flex-col">
 
