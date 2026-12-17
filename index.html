@@ -1325,20 +1325,32 @@
   </style>
 
 <style id="modern-refresh">
-:root { --color-teal: #167c72; --color-teal-dark: #105e57; --color-teal-light: #e4f4ef; --color-paper: #f7f8f4; --color-surface: #ffffff; --color-line: #dce5df; --color-ink: #20332f; --color-muted: #63736e; }
-html { scroll-behavior: smooth; }
-body { background: radial-gradient(ellipse at 12% 0%, #e8f4ee 0, transparent 38rem), #f7f8f4; color: #20332f; }
-header.sticky { height: auto; min-height: 3.75rem; background: rgba(255,255,255,.88); border-color: rgba(210,224,216,.85); box-shadow: 0 4px 24px rgba(31,60,48,.045); }
-#app-root { padding-top: clamp(1.5rem,4vw,3rem); }
-#app-root article, #app-root section.bg-surface, #app-root .bg-surface.border { border-radius: 1.15rem; box-shadow: 0 8px 26px rgba(31,60,48,.055); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-#app-root article[onclick]:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(31,60,48,.11); }
-#app-root button { border-radius: .75rem; }
-#app-root input, #app-root select, #app-root textarea { border-radius: .75rem; }
-#app-root h1, #app-root h2, #app-root h3 { letter-spacing: -.025em; }
-#app-root h1 { line-height: 1.12; }
-.story-prose { line-height: 1.9; border-radius: 1rem; }
-footer { background: rgba(255,255,255,.78); border-color: #dce5df; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+:root { --color-teal:#514b8b; --color-teal-dark:#403b70; --color-teal-light:#eeecfa; --color-paper:#f4f3f8; --color-surface:#fff; --color-line:#e0dfeb; --color-ink:#252638; --color-muted:#64677a; }
+html { scroll-behavior:smooth; }
+body { color:#252638; background:radial-gradient(ellipse at 12% 0%,#eceafa 0,transparent 36rem),#f5f5f8; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+header.sticky { height:auto; min-height:4rem; background:rgba(255,255,255,.94); border-color:#e3e3ec; box-shadow:0 5px 24px rgba(34,35,57,.06); }
+header.sticky > div { min-height:4rem; }
+nav .nav-link { border-radius:999px; padding:.55rem .85rem; transition:background .18s,color .18s; }
+nav .nav-link:hover, nav .nav-link.active { background:#eeecfa; color:#403b70; }
+#app-root { max-width:76rem; padding-top:clamp(1.75rem,4vw,3.5rem); }
+#app-root h1,#app-root h2,#app-root h3 { color:#252638; letter-spacing:-.035em; }
+#app-root h1 { line-height:1.08; }
+#app-root article,#app-root section.bg-surface,#app-root .bg-surface.border { border:1px solid #e0dfeb; border-radius:1.25rem; box-shadow:0 8px 26px rgba(34,35,57,.055); transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease; }
+#app-root article[onclick] { background:#fff; border-top:3px solid #c9c4ed; }
+#app-root article[onclick]:nth-of-type(3n+2) { border-top-color:#a9d8d1; }
+#app-root article[onclick]:nth-of-type(3n) { border-top-color:#ead6a5; }
+#app-root article[onclick]:hover { transform:translateY(-4px); border-color:#c5c1e3; box-shadow:0 18px 36px rgba(34,35,57,.11); }
+#app-root button { border-radius:.75rem; }
+#app-root button.bg-teal { box-shadow:0 5px 14px rgba(81,75,139,.18); }
+#app-root input,#app-root select,#app-root textarea { border-radius:.75rem; }
+#app-root [class*="rounded border bg-teal-light"] { border-radius:999px; }
+#app-root .story-prose { line-height:1.9; border-radius:1rem; }
+#app-root .story-prose p { margin-bottom:1.15em; }
+#app-root section[class*="bg-paper"] { border-radius:1.1rem; }
+#app-root audio { accent-color:#514b8b; }
+footer { background:rgba(255,255,255,.9); border-color:#e0dfeb; }
+@media (max-width:640px) { #app-root { padding-left:1rem; padding-right:1rem; } #app-root article[onclick] { border-radius:1rem; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition-duration:.01ms!important; animation-duration:.01ms!important; } }
 </style>
 </head>
 <body class="text-scale-0 min-h-screen flex flex-col">
@@ -3846,6 +3858,14 @@ footer { background: rgba(255,255,255,.78); border-color: #dce5df; }
             2) Для передачи проекта положите MP3-файлы в папку <code class="bg-white px-1 py-0.5 rounded border border-line">audio/</code> рядом с <code class="bg-white px-1 py-0.5 rounded border border-line">index.html</code> и укажите путь вида <code class="bg-white px-1 py-0.5 rounded border border-line">audio/kolobok.mp3</code>.
           </div>
 
+          <!-- Управление сказками -->
+          <section class="bg-surface border border-line rounded-md p-5 mb-6">
+            <h2 class="text-base font-bold text-ink mb-2">Управление сказками</h2>
+            <p class="text-xs text-muted mb-4">Удаление действует в этом браузере после сохранения. Чтобы оно появилось у всех посетителей, скачайте обновлённый index.html и загрузите его в репозиторий.</p>
+            <div class="space-y-2">
+              ${catalog.filter(item => item.type === 'tale').map(item => '<div class="flex items-center justify-between gap-3 rounded-xl border border-line bg-paper px-3 py-2.5"><span class="text-sm font-medium text-ink">' + item.title + '</span><button type="button" onclick="deleteCatalogItem(\'' + item.id + '\')" class="shrink-0 rounded-lg border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50">Удалить</button></div>').join("")}
+            </div>
+          </section>
           <!-- Привязка аудио к существующей сказке -->
           <section class="bg-surface border border-line rounded-md p-5 mb-6">
             <h2 class="text-base font-bold text-ink mb-3">1. Обновить аудиодорожку у существующей сказки</h2>
@@ -3977,6 +3997,14 @@ footer { background: rgba(255,255,255,.78); border-color: #dce5df; }
       reader.readAsDataURL(file);
     }
 
+    function deleteCatalogItem(id) {
+      const item = catalog.find(entry => entry.id === id);
+      if (!item || item.type !== "tale") return;
+      if (!confirm(`Удалить сказку «${item.title}» из библиотеки в этом браузере?`)) return;
+      catalog = catalog.filter(entry => entry.id !== id);
+      localStorage.setItem("mpgu_skazki_catalog_v1", JSON.stringify(catalog));
+      render();
+    }
     function saveExistingMedia() {
       const id = document.getElementById("edit-existing-id").value;
       const item = catalog.find(x => x.id === id);
